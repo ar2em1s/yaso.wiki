@@ -1,1 +1,1 @@
-Please, if you find a mistake or have a suggestion accordingly documentation feel free to open an issue and describe your thoughts there.
+Please, if you find a mistake or have a suggestion according documentation feel free to open an issue and describe your thoughts there.
