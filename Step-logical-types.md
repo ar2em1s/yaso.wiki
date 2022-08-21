@@ -1,6 +1,81 @@
-TODO
+Logic flow is based on different step logic types regardless of invocable type. All logic types share the same set of reserved logic options. And some of the logic types have their own set of technical options (e. g. `Switch`).
 
 ## Basic features
+Each of logic types has those options:
+* `fast`
+* `on_success`
+* `on_failure`
+* `name`
+
+### `fast`
+This option defines when flow execution should be finished immediately and return execution results. By default this options is unset but you can set it for any step to one of those values: `true`, `:success`, `:failure`
+
+#### `fast: true`
+If option is set to `true` regardless of step result flow execution will be finished. Result of the step will be used to determine service is succeeded or failed
+
+Example:
+
+```ruby
+class Service < Yaso::Service
+  step :one
+  step :two, fast: true
+  # Flow execution will be finished on step "two" and never reaches steps "three" and "four"
+  step :three
+  failure :four
+end
+```
+
+#### `fast: :success`
+If option is set to `:success` flow execution will be finished only if step succeeds so service will succeed too.
+
+Example:
+
+```ruby
+class Service < Yaso::Service
+  step :one
+  step :two, fast: :success
+  # Flow execution will be finished on step "two" if "two" succeeds
+  # otherwise execution will be directed to failure "four"
+  # so step "three" is unreachable in this case
+  step :three
+  failure :four
+end
+```
+
+#### `fast: :failure`
+If option is set to `:failure` flow execution will be finished only if step fails so service will fail too.
+
+Example:
+
+```ruby
+class Service < Yaso::Service
+  step :one
+  step :two, fast: :failure
+  # Flow execution will be finished on step "two" if "two" fails
+  # otherwise execution will be directed to step "three"
+  # but note that if step "one" fails execution will be directed to failure "four"
+  step :three
+  failure :four
+end
+```
+
+### `on_success`
+This option defines to which step flow execution should be directed if step succeeds. By default this options is unset and next step will be set by the flow automatically but you can set it for any step to any step name that your service have. Note that you can't direct execution to `Wrap` logic type inner step outside of `Wrap` instance and vice versa, more information in the [Wrap section](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#wrap). If you want to direct flow execution to the step with callable or yaso invocable type then you could use [logical name option]()
+
+Example:
+
+```ruby
+class Service < Yaso::Service
+  step :one
+  pass :two, on_success: :four
+  # If step "two" succeeds flow execution will jump to step "four" skipping step "three"
+  # but if step "two" fails flow execution will by the default way (steps "three" -> "four")
+  step :three
+  step :four
+end
+```
+
+### `name`
 
 ## Step
 TODO
