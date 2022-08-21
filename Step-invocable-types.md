@@ -37,7 +37,7 @@ end
 
 ## Callable
 
-This invocable type exists to wrap your auxiliary logic that is not related to actual business logic and could be reused to make code prototyping faster and DRYer. That's an analog of Trailblazer macros and Decouplio dobys/aides. It works the exact the same way and step will fails if `nil` or `false` is returned. Additional options for this invocable type can be passed to the callable object as named parameters, a a few names are reserved for logical and technical options. You can find information about logical and technical options on the Step logical types page.
+This invocable type exists to wrap your auxiliary logic that is not related to actual business logic and could be reused to make code prototyping faster and DRYer. That's an analog of Trailblazer macros and Decouplio dobys/aides. It works the exact the same way and step will fails if `nil` or `false` is returned. Additional options for this invocable type can be passed to the callable object as named parameters, a a few names are reserved for logical and technical options. You can find information about logical and technical options on the [Step logical types page](https://github.com/Ar2emis/yaso/wiki/Step-logical-types).
 
 ```ruby
 class Assign
