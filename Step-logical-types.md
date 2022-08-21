@@ -1,5 +1,16 @@
 Logic flow is based on different step logic types regardless of invocable type. All logic types share the same set of reserved logic options. And some of the logic types have their own set of technical options (e. g. `Switch`).
 
+* [Basic features](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#basic-features)
+  * [fast](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#fast)
+  * [on_success](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#on_success)
+  * [on_failure](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#on_failure)
+  * [name](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#name)
+* [Step](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#step)
+* [Failure](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#failure)
+* [Pass](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#pass)
+* [Wrap](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#wrap)
+* [Switch](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#switch)
+
 ## Basic features
 Each of logic types has those options:
 * `fast`
