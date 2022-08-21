@@ -60,7 +60,7 @@ end
 ```
 
 ### `on_success`
-This option defines to which step flow execution should be directed if step succeeds. By default this options is unset and next step will be set by the flow automatically but you can set it for any step to any step name that your service have. Note that you can't direct execution to `Wrap` logic type inner step outside of `Wrap` instance and vice versa, more information in the [Wrap section](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#wrap). If you want to direct flow execution to the step with callable or yaso invocable type then you could use [logical name option]()
+This option defines to which step flow execution should be directed if step succeeds. By default this options is unset and next step will be set by the flow automatically but you can set it for any step to any step name that your service have. Note that you can't direct execution to `Wrap` logic type inner step outside of `Wrap` instance and vice versa, more information in the [Wrap section](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#wrap). If you want to direct flow execution to the step with callable or yaso invocable type then you could use [logical name option](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#name)
 
 Example:
 
@@ -69,13 +69,41 @@ class Service < Yaso::Service
   step :one
   pass :two, on_success: :four
   # If step "two" succeeds flow execution will jump to step "four" skipping step "three"
-  # but if step "two" fails flow execution will by the default way (steps "three" -> "four")
+  # but if step "two" fails flow execution will go by the default way (steps "three" -> "four")
+  step :three
+  step :four
+end
+```
+
+### `on_failure`
+This option defines to which step flow execution should be directed if step fails. By default this options is unset and next failure step will be set by the flow automatically but you can set it for any step to any step name that your service have. Note that you can't direct execution to `Wrap` logic type inner step outside of `Wrap` instance and vice versa, more information in the [Wrap section](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#wrap). If you want to direct flow execution to the step with callable or yaso invocable type then you could use [logical name option](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#name)
+
+Example:
+
+```ruby
+class Service < Yaso::Service
+  step :one
+  step :two, on_failure: :four
+  # If step "two" fails flow execution will jump to step "four" skipping step "three"
+  # but if step "two" succeeds flow execution will go by the default way (steps "three" -> "four")
   step :three
   step :four
 end
 ```
 
 ### `name`
+This option defines step name that could be referenced in other steps `on_success` and `on_failure` options. Note that this option could be applied only to callable and yaso invocable step types because for inline and method invocable types name is already defined in the step definition and custom name will be simply ignored.
+
+```ruby
+class Service < Yaso::Service
+  step :one
+  step :two, on_failure: :four
+  # If step "two" fails flow execution will be directed to the step with name "four"
+  step :three
+  step CallableStep, name: :four
+  # so it will be directed to this step
+end
+```
 
 ## Step
 TODO
