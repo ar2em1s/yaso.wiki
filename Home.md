@@ -12,7 +12,7 @@ Here you can find detailed descriptions of features that the gem offers, benchma
   * [Pass](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#pass)
   * [Wrap](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#wrap)
   * [Switch](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#switch)
-* [Context](https://github.com/Ar2emis/yaso/wiki/Context)
+* [Advanced usage](https://github.com/Ar2emis/yaso/wiki/Advanced-usage)
 * [Benchmarks](https://github.com/Ar2emis/yaso/wiki/Benchmarks)
 * [In future](https://github.com/Ar2emis/yaso/wiki/In-future-releases)
 
