@@ -162,11 +162,21 @@ end
 ```
 
 ## Pass
-`Failure` is a logical type that invokes business logic and sets flow execution status to failure. Regardless of invokable result flow execution will be directed to the next failure step. Note that custom `on_success` and `on_failure` steps could point to any step logic type so if step directs flow execution to the logic type `Failure` context status will be reset to failure regardless of previous status.
+`Pass` is a logical type that invokes business logic and sets flow execution status to success. Regardless of invokable result flow execution will be directed to the next step. Note that custom `on_success` and `on_failure` steps could point to any step logic type so if step directs flow execution to the logic type `Pass` context status will be reset to success regardless of previous status.
 
+```ruby
+class Service < Yaso::Service
+  pass :one
+  step :two
+  # If step "one" fails flow execution will be directed to the step "two"
+  # regardless of invocable result
+  failure :three
+  step :four
+end
+```
 
 ## Wrap
-TODO
+`Wrap` is a logical type that invokes nested business logic by wrapping it into anonymous yaso service. 
 
 ## Switch
 TODO
