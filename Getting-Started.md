@@ -37,7 +37,10 @@ module Users
 end
 ```
 
-Step is declaring what method to run and method contains your code. You can access things from the context in 2 ways:
+Step declares what method to run and method contains your code that should be executed. When your step returns anything truthy (not nil or  false) step is treated as succeeded otherwise as failed. It's a base concept of flow manipulation. If step fails flow will execute the next failure step or stop execution and return failed context if there is no failure steps. If step succeeds the next step is executed or execution is stoped and succeeded context is returned if there is no more steps.
+
+
+You can access things from the context in 2 ways:
 
 Via context
 
@@ -58,19 +61,22 @@ end
 
 Now when you can execute your service:
 ```ruby
-Users::Show.call(params: { id: 1 }) # => returns Yaso::Context instance with all the data that were added to `ctx` during invokation
+Users::Show.call(params: { id: 1 })
+# => returns Yaso::Context instance with all the data that were added to `ctx` during invokation
 ```
 
 And now you can check execution went successfully or not:
 ```ruby
-# Successfully if user was found
-result = Users::Show.call(params: { id: 1 }) # => #<Yaso::Context:0x000000010d6441d8 @data={:model=>#<User:0x000000010d644250>}, @success=true>
+# Succeeds if user was found
+result = Users::Show.call(params: { id: 1 })
+# => #<Yaso::Context:0x000000010d6441d8 @data={:model=>#<User:0x000000010d644250>}, @success=true>
 
 result.success? # => true
 result.failure? # => false
 
-# Failed if user wasn't found
-result = Users::Show.call(params: { id: 1 }) # => #<Yaso::Context:0x000000010d6441d8 @data={:model=>nil}, @success=false>
+# Fails if user wasn't found
+result = Users::Show.call(params: { id: 1 }) # =>
+#<Yaso::Context:0x000000010d6441d8 @data={:model=>nil}, @success=false>
 
 result.success? # => false
 result.failure? # => true
@@ -79,7 +85,8 @@ result.failure? # => true
 And access data that were added to the context:
 
 ```ruby
-result = Users::Show.call(params: { id: 1 }) # => #<Yaso::Context:0x000000010d6441d8 @data={:model=>#<User:0x000000010d644250>}, @success=true>
+result = Users::Show.call(params: { id: 1 })
+# => #<Yaso::Context:0x000000010d6441d8 @data={:model=>#<User:0x000000010d644250>}, @success=true>
 
 result[:model] # => #<User:0x000000010d644250>
 ```
@@ -96,6 +103,24 @@ module Users
       ctx[:model] = User.find_by(id: params[:id])
     end
 
+    def not_found(ctx, params:, **)
+      ctx[:error] = "User with id=#{params[:id]} does not exist"
+    end
   end
 end
 ```
+
+And when you execute the service:
+
+```ruby
+# Succeeds if user was found
+result = Users::Show.call(params: { id: 1 })
+# => #<Yaso::Context:0x000000010d6441d8 @data={:model=>#<User:0x000000010d644250>}, @success=true>
+
+
+# Fails if user wasn't found
+result = Users::Show.call(params: { id: 1 })
+# => #<Yaso::Context:0x000000010d6441d8 @data={:model=>nil, :error=>"User with id=1 does not exist"}, @success=false>
+```
+
+And that's it.
