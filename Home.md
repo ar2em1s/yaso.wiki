@@ -1,6 +1,6 @@
 # Welcome to the yaso wiki!
 
-Here you can find detailed descriptions of features that the gem offers, benchmarks for different Ruby versions, but if you don't find something try to look into [integration tests](https://github.com/Ar2emis/yaso/tree/master/spec/integration/classic), they contains at least 95% of possible use-cases.
+Here you can find detailed descriptions of features that the gem offers, benchmarks for different Ruby versions, but if you don't find something try to look into [integration tests](https://github.com/Ar2emis/yaso/tree/master/spec/integration/classic), they contain at least 95% of possible use-cases.
 
 ## Pages:
 * [Getting Started](https://github.com/Ar2emis/yaso/wiki/Getting-Started)
@@ -13,5 +13,6 @@ Here you can find detailed descriptions of features that the gem offers, benchma
   * [Switch](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#switch)
 * [Context](https://github.com/Ar2emis/yaso/wiki/Context)
 * [Benchmarks](https://github.com/Ar2emis/yaso/wiki/Benchmarks)
+* [In future](https://github.com/Ar2emis/yaso/wiki/In-future-releases)
 
 
