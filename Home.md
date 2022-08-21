@@ -1,5 +1,7 @@
 # Welcome to the yaso wiki!
 
+Here you can find detailed descriptions of features that the gem offers, benchmarks for different Ruby versions, but if you don't find something try to look into [integration tests](https://github.com/Ar2emis/yaso/tree/master/spec/integration/classic), they contains at least 95% of possible use-cases.
+
 ## Pages:
 * [Getting Started](https://github.com/Ar2emis/yaso/wiki/Getting-Started)
 * [Step invokable types and how to use them](https://github.com/Ar2emis/yaso/wiki/Step-invokable-types)
