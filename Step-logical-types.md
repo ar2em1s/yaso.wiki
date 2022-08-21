@@ -117,13 +117,53 @@ end
 ```
 
 ## Step
-TODO
+`Step` is a basic step logical type that invokes business logic and resolves step result by it. If invocable succeeds flow execution will be directed to next step and flow execution will be resolved as successful otherwise to the next failure and flow execution will be resolved as failed. Note that custom `on_success` and `on_failure` steps could point to any step logic type so if step fails and directs flow execution to the logic type `Step` context status will be reset to success.
+
+Example:
+
+```ruby
+class Service < Yaso::Service
+  step :one
+  step :two, on_failure: :four
+  # If step "two" fails flow execution will be directed to the step with name "four"
+  # bypassing step "three" and flow execution will be successful
+  step :three
+  step :four
+end
+```
 
 ## Failure
-TODO
+`Failure` is a logical type that invokes business logic and sets flow execution status to failure. Regardless of invokable result flow execution will be directed to the next failure step. Note that custom `on_success` and `on_failure` steps could point to any step logic type so if step directs flow execution to the logic type `Failure` context status will be reset to failure regardless of previous status.
+
+Example:
+
+```ruby
+class Service < Yaso::Service
+  step :one
+  failure :two
+  # If step "one" fails flow execution will be directed to the failure with name "two"
+  # and will skip steps "three" and "four"
+  step :three
+  step :four
+end
+```
+
+When `on_success` points to failure
+
+```ruby
+class Service < Yaso::Service
+  pass :one, on_success: :two
+  failure :two
+  # If step "one" succeeds flow execution will be directed to the failure with name "two",
+  # fail and skip steps "three" and "four" otherwise will skip failure "two" and go by default flow
+  step :three
+  step :four
+end
+```
 
 ## Pass
-TODO
+`Failure` is a logical type that invokes business logic and sets flow execution status to failure. Regardless of invokable result flow execution will be directed to the next failure step. Note that custom `on_success` and `on_failure` steps could point to any step logic type so if step directs flow execution to the logic type `Failure` context status will be reset to failure regardless of previous status.
+
 
 ## Wrap
 TODO
