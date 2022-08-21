@@ -6,6 +6,7 @@ Here you can find detailed descriptions of features that the gem offers, benchma
 * [Getting Started](https://github.com/Ar2emis/yaso/wiki/Getting-Started)
 * [Step invokable types and how to use them](https://github.com/Ar2emis/yaso/wiki/Step-invokable-types)
 * [Step logical types and how to use them](https://github.com/Ar2emis/yaso/wiki/Step-logical-types):
+  * [Basic features](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#basic-features)
   * [Step](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#step)
   * [Failure](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#failure)
   * [Pass](https://github.com/Ar2emis/yaso/wiki/Step-logical-types#pass)
