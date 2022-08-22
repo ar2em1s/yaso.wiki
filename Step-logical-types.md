@@ -135,7 +135,7 @@ end
 ## Failure
 `Failure` is a logical type that invokes business logic and sets flow execution status to failure. Regardless of invokable result flow execution will be directed to the next failure step. Note that custom `on_success` and `on_failure` steps could point to any step logic type so if step directs flow execution to the logic type `Failure` context status will be reset to failure regardless of previous status.
 
-Example:
+Examples:
 
 ```ruby
 class Service < Yaso::Service
@@ -176,7 +176,111 @@ end
 ```
 
 ## Wrap
-`Wrap` is a logical type that invokes nested business logic by wrapping it into anonymous yaso service. 
+`Wrap` is a logical type that invokes nested business logic by wrapping it into a block. Block returns `true` if steps succeed and `false` otherwise. Wrap result is resolved in the same way as for `Step` type. Consider `Wrap` as a nested service, steps inside the wrap doesn't know about steps outside of it and vice versa. `Wrap` could be either a method or a callable.
+
+Examples:
+
+Wrap can be a method:
+
+```ruby
+class Service < Yaso::Service
+  wrap :one do
+    step :two
+  end
+
+  def one(ctx, **, &block)
+    # your code goes here...
+    block.call
+    # and here...
+  end
+
+  # or
+
+  def one(ctx, **)
+    # your code goes here...
+    yield
+    # and here...
+  end
+end
+```
+
+Or a callable:
+
+```ruby
+class WrapHandler
+  def self.call(ctx, **options, &block)
+    # your code goes here...
+    block.call
+    # and here...
+  end
+end
+
+class Service < Yaso::Service
+  wrap WrapHandler do
+    step :two
+  end
+end
+```
 
 ## Switch
-TODO
+`Switch` is a logical type that invokes one of the steps based on the provided cases. Consider it as a case/when statement or a Strategy pattern or any other smart name you identify it. `Switch` should return an invocable (callable class, yaso service class or method name as a symbol). `Switch` could be either a method, a callable or hidden. Note that error will be raised if switch returns non-invocable value.
+
+Examples:
+
+Switch as a hidden:
+
+```ruby
+class Service < Yaso::Service
+  # It means that switch will do the job for you
+  # if you don't need additional logic and
+  # simply want to retrieve invocable from the cases
+  switch :one, key: :key_from_ctx, cases: { foo: :bar, bar: Foo }
+
+  def bar(ctx, **)
+    # your code goes here...
+  end
+end
+```
+
+Switch as a method:
+
+```ruby
+class Service < Yaso::Service
+  CASES = { foo_1: :foo_1, foo_2: FooTwo, bar_1: BarOne, bar_2: YasoBar }
+  switch :one
+
+  def one(ctx, **)
+    # The use-case is when you need additional logic
+    # to resolve which case to invoke
+    key = "#{ctx[:key_from_ctx]}-#{rand(1..2}" # just an example
+    CASES[key]
+  end
+
+  def foo_1(ctx, **)
+    # your code goes here...
+  end
+end
+```
+
+Switch as a callable:
+
+```ruby
+class SwitchHandler
+  CASES = { foo_1: :foo_1, foo_2: FooTwo, bar_1: BarOne, bar_2: YasoBar }
+
+  def self.call(ctx, **options)
+    # The use-case is when you need additional logic
+    # to resolve which case to invoke
+    key = "#{ctx[:key_from_ctx]}-#{rand(1..2}" # just an example
+    CASES[key]
+  end
+end
+
+class Service < Yaso::Service
+  switch SwitchHandler
+
+  def foo_1(ctx, **)
+    # your code goes here...
+  end
+end
+```
