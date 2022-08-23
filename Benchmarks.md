@@ -7,7 +7,9 @@ I'm benchmarking yaso on 5 Ruby versions and they are officially supported by th
 
 Yaso is a lightweight tool, and it provides a significant difference in speed compared to its analogs. With Ruby language evolution and performance optimisation yaso almost get to the speed limit that is set by pure ServiceObject pattern implementations. And it's one of the main targets of the gem. Your services will be **fast as \*uck** whenever you use yaso.
 
-⚠️⚠️⚠️ The results below could slightly differentiate from the latest one. The latest benchmark results you can find in [GithubActions](https://github.com/Ar2emis/yaso/actions) ⚠️⚠️⚠️
+⚠️⚠️⚠️
+The results below could slightly differentiate from the latest one. The latest benchmark results you can find in [GithubActions](https://github.com/Ar2emis/yaso/actions)
+⚠️⚠️⚠️
 
 ## 2.5
 ### Services with 10 method steps
