@@ -1,7 +1,7 @@
 I'm benchmarking yaso on 5 Ruby versions and they are officially supported by the gem:
 * [2.5](https://github.com/Ar2emis/yaso/wiki/Benchmarks#25)
 * [2.6](https://github.com/Ar2emis/yaso/wiki/Benchmarks#26)
-* 2.7
+* [2.7](https://github.com/Ar2emis/yaso/wiki/Benchmarks#27)
 * 3.0
 * 3.1
 
@@ -86,4 +86,43 @@ Comparison:
        Interactor:    27385.9 i/s - 12.53x   (± 0.25) slower
       Trailblazer:     5003.9 i/s - 68.55x   (± 1.21) slower
 ActiveInteraction:     2670.8 i/s - 128.43x  (± 2.16) slower
+```
+
+## 2.7
+### Services with 10 method steps
+
+```
+     Pure Service    497.530k (± 1.2%) i/s -      2.528M in   5.090646s
+        Decouplio     60.612k (± 1.3%) i/s -    303.654k in   5.021653s
+             Yaso     85.698k (± 1.7%) i/s -    434.238k in   5.085771s
+       Interactor     19.098k (± 2.2%) i/s -     95.436k in   5.025938s
+ActiveInteraction     27.385k (± 1.4%) i/s -    137.424k in   5.031494s
+      Trailblazer      5.687k (± 1.7%) i/s -     28.520k in   5.031787s
+
+Comparison:
+     Pure Service:   497530.0 i/s
+             Yaso:    85698.4 i/s - 5.81x   (± 0.12) slower
+        Decouplio:    60611.7 i/s - 8.21x   (± 0.15) slower
+ActiveInteraction:    27385.1 i/s - 18.17x  (± 0.34) slower
+       Interactor:    19097.8 i/s - 26.05x  (± 0.65) slower
+      Trailblazer:     5687.0 i/s - 87.49x  (± 1.83) slower
+```
+
+### Services with 10 callable steps
+
+```
+     Pure Service    295.147k (± 1.7%) i/s -      1.475M in   5.018674s
+        Decouplio     65.901k (± 1.3%) i/s -    333.540k in   5.073485s
+             Yaso    116.769k (± 1.3%) i/s -    589.212k in   5.058259s
+       Interactor     24.770k (± 1.2%) i/s -    123.828k in   5.009916s
+ActiveInteraction      1.715k (± 1.4%) i/s -      8.592k in   5.021418s
+      Trailblazer      5.450k (± 1.7%) i/s -     27.587k in   5.080977s
+
+Comparison:
+     Pure Service:   295147.1 i/s
+             Yaso:   116769.0 i/s - 2.53x    (± 0.06) slower
+        Decouplio:    65901.4 i/s - 4.48x    (± 0.10) slower
+       Interactor:    24769.8 i/s - 11.92x   (± 0.25) slower
+      Trailblazer:     5450.0 i/s - 54.16x   (± 1.33) slower
+ActiveInteraction:     1715.2 i/s - 172.10x  (± 3.88) slower
 ```
