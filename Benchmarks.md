@@ -1,4 +1,4 @@
-I'm benchmarking yaso on 5 Ruby versions and they officially supported by the gem:
+I'm benchmarking yaso on 5 Ruby versions and they are officially supported by the gem:
 * [2.5](https://github.com/Ar2emis/yaso/wiki/Benchmarks#25)
 * [2.6](https://github.com/Ar2emis/yaso/wiki/Benchmarks#26)
 * 2.7
