@@ -2,13 +2,15 @@ I'm benchmarking yaso on 5 Ruby versions and they are officially supported by th
 * [2.5](https://github.com/Ar2emis/yaso/wiki/Benchmarks#25)
 * [2.6](https://github.com/Ar2emis/yaso/wiki/Benchmarks#26)
 * [2.7](https://github.com/Ar2emis/yaso/wiki/Benchmarks#27)
-* 3.0
-* 3.1
+* [3.0](https://github.com/Ar2emis/yaso/wiki/Benchmarks#30)
+* [3.1](https://github.com/Ar2emis/yaso/wiki/Benchmarks#31)
 
 Yaso is a lightweight tool, and it provides a significant difference in speed compared to its analogs. With Ruby language evolution and performance optimisation yaso almost get to the speed limit that is set by pure ServiceObject pattern implementations. And it's one of the main targets of the gem. Your services will be **fast as \*uck** whenever you use yaso.
 
 ⚠️⚠️⚠️
-The results below could slightly differentiate from the latest one. The latest benchmark results you can find in [GithubActions](https://github.com/Ar2emis/yaso/actions)
+
+The results below could slightly differ from the latest one. The latest benchmark results you can find in [GithubActions](https://github.com/Ar2emis/yaso/actions)
+
 ⚠️⚠️⚠️
 
 ## 2.5
@@ -125,4 +127,85 @@ Comparison:
        Interactor:    24769.8 i/s - 11.92x   (± 0.25) slower
       Trailblazer:     5450.0 i/s - 54.16x   (± 1.33) slower
 ActiveInteraction:     1715.2 i/s - 172.10x  (± 3.88) slower
+```
+
+## 3.0
+### Services with 10 method steps
+
+```
+     Pure Service    426.250k (± 1.6%) i/s -      2.130M in   5.010901s
+        Decouplio     65.258k (± 1.8%) i/s -    330.350k in   5.081740s
+             Yaso    107.324k (± 2.1%) i/s -    537.586k in   5.029946s
+       Interactor     10.491k (± 1.9%) i/s -     52.150k in   5.008003s
+ActiveInteraction     27.959k (± 1.1%) i/s -    139.700k in   5.003655s
+      Trailblazer      5.477k (± 1.8%) i/s -     27.795k in   5.093255s
+
+Comparison:
+     Pure Service:   426249.7 i/s
+             Yaso:   107323.9 i/s - 3.97x   (± 0.10) slower
+        Decouplio:    65258.3 i/s - 6.53x   (± 0.16) slower
+ActiveInteraction:    27959.3 i/s - 15.25x  (± 0.29) slower
+       Interactor:    10491.4 i/s - 40.65x  (± 1.00) slower
+      Trailblazer:     5476.8 i/s - 77.81x  (± 1.86) slower
+```
+
+### Services with 10 callable steps
+
+```
+     Pure Service    231.045k (± 1.5%) i/s -      1.161M in   5.039869s
+        Decouplio     58.348k (± 1.3%) i/s -    293.150k in   5.036415s
+             Yaso    133.856k (± 2.0%) i/s -    677.970k in   5.092377s
+       Interactor     19.738k (± 1.2%) i/s -     99.100k in   5.031596s
+ActiveInteraction      1.627k (± 1.3%) i/s -      8.250k in   5.084520s
+      Trailblazer      5.634k (± 1.3%) i/s -     28.509k in   5.072569s
+
+
+Comparison:
+     Pure Service:   231044.9 i/s
+             Yaso:   133856.2 i/s - 1.73x    (± 0.04) slower
+        Decouplio:    58348.2 i/s - 3.96x    (± 0.08) slower
+       Interactor:    19738.0 i/s - 11.71x   (± 0.22) slower
+      Trailblazer:     5633.6 i/s - 41.02x   (± 0.80) slower
+ActiveInteraction:     1627.0 i/s - 142.02x  (± 2.77) slower
+```
+
+## 3.1
+### Services with 10 method steps
+
+```
+     Pure Service    631.430k (± 1.6%) i/s -      3.178M in   5.050940s
+        Decouplio     89.709k (± 0.6%) i/s -    453.645k in   5.059880s
+             Yaso    147.864k (± 1.0%) i/s -    754.551k in   5.108897s
+       Interactor     15.339k (± 1.1%) i/s -     77.025k in   5.035505s
+ActiveInteraction     41.068k (± 0.2%) i/s -    207.213k in   5.046025s
+      Trailblazer      8.416k (± 0.5%) i/s -     42.559k in   5.058973s
+
+
+Comparison:
+     Pure Service:   631430.2 i/s
+             Yaso:   147863.8 i/s - 4.27x   (± 0.08) slower
+        Decouplio:    89708.7 i/s - 7.04x   (± 0.12) slower
+ActiveInteraction:    41067.9 i/s - 15.37x  (± 0.24) slower
+       Interactor:    15338.7 i/s - 41.18x  (± 0.80) slower
+      Trailblazer:     8416.3 i/s - 75.03x  (± 1.24) slower
+```
+
+### Services with 10 callable steps
+
+```
+     Pure Service    337.028k (± 1.1%) i/s -      1.717M in   5.101347s
+        Decouplio     80.606k (± 0.5%) i/s -    408.408k in   5.068438s
+             Yaso    177.599k (± 0.8%) i/s -    888.450k in   5.006574s
+       Interactor     28.579k (± 0.6%) i/s -    144.250k in   5.049833s
+ActiveInteraction      2.513k (± 0.2%) i/s -     12.750k in   5.072978s
+      Trailblazer      8.437k (± 0.4%) i/s -     42.900k in   5.085970s
+
+
+Comparison:
+     Pure Service:   337027.6 i/s
+             Yaso:   177599.2 i/s - 1.90x    (± 0.03) slower
+        Decouplio:    80606.0 i/s - 4.18x    (± 0.05) slower
+       Interactor:    28579.1 i/s - 11.79x   (± 0.15) slower
+      Trailblazer:     8437.1 i/s - 39.95x   (± 0.48) slower
+ActiveInteraction:     2513.4 i/s - 134.11x  (± 1.49) slower
 ```
