@@ -13,6 +13,9 @@ All those types are supported by simple step logic types: `Step`, `Failure`, `Pa
 
 The default invokable type when you are writing a step. In this way `step` will register your method as a step and execute it when needed. Whenever your method code returns anything except `nil` or `false` it's considered as a successful step otherwise step fails. Consider it as a method invocation in your pure code:
 
+⚠️⚠️⚠️ Important Note ⚠️⚠️⚠️
+Method must be public. How to use private methods is up to you. Gem is working only with public one.
+
 ```ruby
 step :foo
 
