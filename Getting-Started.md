@@ -1,4 +1,4 @@
-This page covers basic concepts how to use this gem. If you need more complex examples check [Advanced usage](https://github.com/Ar2emis/yaso/wiki/Advanced-usage) page or [integration tests](https://github.com/Ar2emis/yaso/tree/master/spec/integration/classic) for more please.
+This page covers basic concepts how to use this gem. If you need more complex examples check [integration tests](https://github.com/Ar2emis/yaso/tree/master/spec/integration/classic) please.
 
 To start using the gem install it. Add this line to your application's Gemfile:
 
