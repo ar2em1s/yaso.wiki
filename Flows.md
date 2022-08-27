@@ -10,7 +10,7 @@ Yaso::Service.flow :rollback
 
 Or apply a different flow to the specific service:
 
-```
+```ruby
 class Service < Yaso::Service
   flow :rollback
 end
