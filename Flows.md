@@ -25,6 +25,7 @@ class Service < Yaso::Service
   step :one      # will be invoked first
   failure :two   # will be invoked second if step "one" fails
   step :three    # will be invoked second if step "one" succeeds
+  failure :four  # will be invoked third if steps "one" or "three" fail
 end
 ```
 
