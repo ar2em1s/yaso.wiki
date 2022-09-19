@@ -62,21 +62,21 @@ end
 Now when you can execute your service:
 ```ruby
 Users::Show.call(params: { id: 1 })
-# => returns Yaso::Context instance with all the data that were added to `ctx` during invokation
+# => returns service instance as a result with all the data that were added to `ctx` during invocation
 ```
 
 And now you can check execution went successfully or not:
 ```ruby
 # Succeeds if user was found
 result = Users::Show.call(params: { id: 1 })
-# => #<Yaso::Context:0x000000010d6441d8 @data={:model=>#<User:0x000000010d644250>}, @success=true>
+# => Result:Users::Show successful: true, context: {:model=>#<User:0x000000010d644250>}
 
 result.success? # => true
 result.failure? # => false
 
 # Fails if user wasn't found
-result = Users::Show.call(params: { id: 1 }) # =>
-#<Yaso::Context:0x000000010d6441d8 @data={:model=>nil}, @success=false>
+result = Users::Show.call(params: { id: 1 })
+# => Result:Users::Show successful: false, context: {:model=>nil}
 
 result.success? # => false
 result.failure? # => true
