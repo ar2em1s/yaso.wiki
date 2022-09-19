@@ -86,7 +86,7 @@ And access data that were added to the context:
 
 ```ruby
 result = Users::Show.call(params: { id: 1 })
-# => #<Yaso::Context:0x000000010d6441d8 @data={:model=>#<User:0x000000010d644250>}, @success=true>
+# => Result:Users::Show successful: true, context: {:model=>#<User:0x000000010d644250>}
 
 result[:model] # => #<User:0x000000010d644250>
 ```
@@ -115,12 +115,12 @@ And when you execute the service:
 ```ruby
 # Succeeds if user was found
 result = Users::Show.call(params: { id: 1 })
-# => #<Yaso::Context:0x000000010d6441d8 @data={:model=>#<User:0x000000010d644250>}, @success=true>
+# => Result:Users::Show successful: true, context: {:model=>#<User:0x000000010d644250>}
 
 
 # Fails if user wasn't found
 result = Users::Show.call(params: { id: 1 })
-# => #<Yaso::Context:0x000000010d6441d8 @data={:model=>nil, :error=>"User with id=1 does not exist"}, @success=false>
+# => Result:Users::Show successful: false, context: {:model=>nil, :error=>"User with id=1 does not exist"}
 ```
 
 And that's it.
