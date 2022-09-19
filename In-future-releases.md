@@ -1,2 +1,1 @@
-## Rollback logic flow
-Now gem implements only the classic logic flow from top to bottom but with rollback logic flow I want to make failures to be kinda rollbacks and be executed from bottom to top. This gem was created with the idea of maximum flow flexibility and minimisation of runtime logic (that's why it' so fast) so it won't be so hard and won't take a lot of time.
+Feel free to left your suggestions at the **Issues** tab)
