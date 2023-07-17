@@ -61,6 +61,7 @@ You can use your services as a step of another service. Context of current servi
 ```ruby
 class NestedService < Yaso::Service
   step(:foo?) { |_, foo: nil, **| !foo.nil? }
+end
 
 class Service < Yaso::Service
   step(:set_foo) { |ctx| ctx[:foo] = :bar }
