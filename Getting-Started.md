@@ -3,16 +3,20 @@ This page covers basic concepts how to use this gem. If you need more complex ex
 To start using the gem install it. Add this line to your application's Gemfile:
 
 ```ruby
-gem 'yaso'
+gem "yaso"
 ```
 
 And then execute:
 
-    $ bundle install
+```bash
+bundle install
+```
 
 Or install it yourself as:
 
-    $ gem install yaso
+```bash
+gem install yaso
+```
 
 Create a service class and inherit it from `Yaso::Service` (I will use controller `show` action as an example):
 
@@ -61,21 +65,21 @@ end
 
 Now when you can execute your service:
 ```ruby
-Users::Show.call(params: { id: 1 })
+Users::Show.call(params: {id: 1})
 # => returns service instance as a result with all the data that were added to `ctx` during invocation
 ```
 
 And now you can check execution went successfully or not:
 ```ruby
 # Succeeds if user was found
-result = Users::Show.call(params: { id: 1 })
+result = Users::Show.call(params: {id: 1})
 # => Result:Users::Show successful: true, context: {:model=>#<User:0x000000010d644250>}
 
 result.success? # => true
 result.failure? # => false
 
 # Fails if user wasn't found
-result = Users::Show.call(params: { id: 1 })
+result = Users::Show.call(params: {id: 1})
 # => Result:Users::Show successful: false, context: {:model=>nil}
 
 result.success? # => false
@@ -85,7 +89,7 @@ result.failure? # => true
 And access data that were added to the context:
 
 ```ruby
-result = Users::Show.call(params: { id: 1 })
+result = Users::Show.call(params: {id: 1})
 # => Result:Users::Show successful: true, context: {:model=>#<User:0x000000010d644250>}
 
 result[:model] # => #<User:0x000000010d644250>
@@ -114,12 +118,12 @@ And when you execute the service:
 
 ```ruby
 # Succeeds if user was found
-result = Users::Show.call(params: { id: 1 })
+result = Users::Show.call(params: {id: 1})
 # => Result:Users::Show successful: true, context: {:model=>#<User:0x000000010d644250>}
 
 
 # Fails if user wasn't found
-result = Users::Show.call(params: { id: 1 })
+result = Users::Show.call(params: {id: 1})
 # => Result:Users::Show successful: false, context: {:model=>nil, :error=>"User with id=1 does not exist"}
 ```
 
