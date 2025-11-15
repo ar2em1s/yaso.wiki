@@ -234,7 +234,7 @@ class Service < Yaso::Service
   # It means that switch will do the job for you
   # if you don't need additional logic and
   # simply want to retrieve invocable from the cases
-  switch :one, key: :key_from_ctx, cases: { foo: :bar, bar: Foo }
+  switch :one, key: :key_from_ctx, cases: {foo: :bar, bar: Foo}
 
   def bar(ctx, **)
     # your code goes here...
@@ -246,7 +246,7 @@ Switch as a method:
 
 ```ruby
 class Service < Yaso::Service
-  CASES = { foo_1: :foo_1, foo_2: FooTwo, bar_1: BarOne, bar_2: YasoBar }
+  CASES = {foo_1: :foo_1, foo_2: FooTwo, bar_1: BarOne, bar_2: YasoBar}
   switch :one
 
   def one(ctx, **)
@@ -266,7 +266,7 @@ Switch as a callable:
 
 ```ruby
 class SwitchHandler
-  CASES = { foo_1: :foo_1, foo_2: FooTwo, bar_1: BarOne, bar_2: YasoBar }
+  CASES = {foo_1: :foo_1, foo_2: FooTwo, bar_1: BarOne, bar_2: YasoBar}
 
   def self.call(ctx, **options)
     # The use-case is when you need additional logic
