@@ -41,7 +41,7 @@ end
 
 ## Callable
 
-This invocable type exists to wrap your auxiliary logic that is not related to actual business logic and could be reused to make code prototyping faster and DRYer. That's an analog of Trailblazer macros and Decouplio dobys/aides. It works the exact the same way and step will fails if `nil` or `false` is returned. Additional options for this invocable type can be passed to the callable object as named parameters, a a few names are reserved for logical and technical options. You can find information about logical and technical options on the [Step logical types page](https://github.com/Ar2emis/yaso/wiki/Step-logical-types).
+This invocable type exists to wrap your auxiliary logic that is not related to actual business logic and could be reused to make code prototyping faster and DRYer. That's an analog of Trailblazer macros and Decouplio dobys/aides. It works the exact the same way and step will fail if `nil` or `false` is returned. Additional options for this invocable type can be passed to the callable object as named parameters, a few names are reserved for logical and technical options. You can find information about logical and technical options on the [Step logical types page](https://github.com/Ar2emis/yaso/wiki/Step-logical-types).
 
 ```ruby
 class Assign
@@ -56,7 +56,7 @@ step Assign, key: :foo, value: :bar
 
 ## Yaso
 
-You can use your services as a step of another service. Context of current service will be shared with the nested one. If nested service fails step is considered as failed otherwise it succeeds.
+You can use your services as a step of another service. Context of current service will be shared with the nested one. If nested service fails, step is considered as failed, it succeeds otherwise.
 
 ```ruby
 class NestedService < Yaso::Service
