@@ -31,7 +31,7 @@ end
 
 ## Rollback
 
-Rollback flow works almost the same Classic flow does but failure are executed from bottom to up and works kinda rollbacks for steps.
+Rollback flow works almost the same Classic flow does but failures are executed from bottom to top and work as kindd of rollbacks for steps.
 
 ```ruby
 class Service < Yaso::Service
